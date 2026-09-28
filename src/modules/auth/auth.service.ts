@@ -89,11 +89,11 @@ class AuthenticationService{
         ttl:120
     })
     emailEvent.emit("sendEmail",async()=>{
-        await sendEmail({
-        to:email,
+        await sendEmail(
+        email,
         subject,
-        html:verifyEmailTemplate({code,title})
-    })
+        verifyEmailTemplate({code,title})
+    )
 
     await this.redis. incr(this.redis.maxAttemptOtpKey({email,subject}))
     })
